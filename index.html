@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041019">
+  <title>TIDE × FISHING · 潮汐与湖</title>
+  <meta name="description" content="一页两片水域：无充值的潮汐呼吸游戏《潮汐 · TIDE》，与 2D 像素风桌面钓鱼游戏《湖心垂钓》的介绍。">
+  <link rel="canonical" href="https://thtide.dpdns.org/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#tide">跳到潮汐游戏</a>
+
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24">
+      <circle cx="16.8" cy="6.8" r="2.8" fill="currentColor" stroke="none" opacity=".8"/>
+      <path d="M2.5 14.2c3.4-2.9 6.3-2.9 9.3 0s6.2 3 9.7 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M4 18.4c3-1.8 5.4-1.8 7.8 0s4.8 1.8 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 3.7v16.6M4.8 8l14.4 8M4.8 16l14.4-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-rod" viewBox="0 0 24 24">
+      <path d="M3.8 20 19 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M19 4.8c1.4 6.6-1.4 11.4-7.8 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="7.2" cy="16.4" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+      <circle cx="12" cy="12" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 3.7v4M12 16.3v4M3.7 12h4M16.3 12h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+      <circle cx="15.2" cy="9" r="1.3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-scene" viewBox="0 0 24 24">
+      <path d="m2.5 19 6.2-9.6 3.8 5.4 2.7-3.6L21.5 19Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="17" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M3 21h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24">
+      <path d="M3 12c3-4.3 7.3-5.8 11.2-3.8 1.4.7 2.6 1.8 3.5 3.2L20.8 8l-.5 8-3.1-3.4c-2.3 3.7-6.8 5-11.1 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="9" cy="11.1" r=".9" fill="currentColor"/>
+      <path d="M12.4 9.4c.8 1.4 2.3 2.2 4 2.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24">
+      <rect x="3.5" y="9" width="17" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 9v11M3.5 13h17" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 9C9.7 4.2 4.7 3.6 4.7 7.1 4.7 8.5 7 9 12 9Zm0 0c2.3-4.8 7.3-5.4 7.3-1.9C19.3 8.5 17 9 12 9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M8 4h8v4.3a4 4 0 0 1-8 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 5.5H4.5v1.3A3.2 3.2 0 0 0 7.7 10M16 5.5h3.5v1.3A3.2 3.2 0 0 1 16.3 10M12 12.2v4.1M8.4 20.2h7.2M10 16.3h4v3.9h-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-story" viewBox="0 0 24 24">
+      <path d="M4 5.2c2.5-1.2 5.2-1.2 8 0 2.8-1.2 5.5-1.2 8 0v13.6c-2.5-1.2-5.2-1.2-8 0-2.8-1.2-5.5-1.2-8 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 5.3v13.5M7.2 9h2.3M7.2 12.2h2.3M14.5 9h2.3M14.5 12.2h2.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="TIDE × FISHING 首页">
+      <span class="brand-mark" aria-hidden="true"><svg><use href="#i-brand"></use></svg></span>
+      <span>
+        <span class="brand-text">TIDE <i>×</i> FISHING</span>
+        <span class="brand-sub">一页两片水域</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a class="nav-link" href="#tide">潮汐</a>
+      <a class="nav-link" href="#fishing">FISHING</a>
+    </nav>
+    <a class="header-cta" href="#tide">开始潮汐</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-label="TIDE × FISHING">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-moon" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">TWO WATERS · ONE PAGE</p>
+          <h1 class="hero-title">同一页，<span class="grad">两片水域。</span></h1>
+          <p class="hero-lead">一边是随呼吸涨落的夜海，一边是藏着十九种鱼的晨湖。按住、松开，抛竿、提竿——选一片水域，慢慢玩。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tide">进入潮汐 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#fishing">认识 FISHING</a>
+          </div>
+          <div class="hero-notes">
+            <span>TIDE · 无充值</span>
+            <span>FISHING · 桌面垂钓</span>
+          </div>
+        </div>
+
+        <div class="world-stack" aria-label="两个世界">
+          <a class="world-card tide" href="#tide" aria-label="进入潮汐游戏">
+            <span class="world-kicker"><i></i>01 / 呼吸成潮</span>
+            <span class="world-body">
+              <span class="world-title">TIDE</span>
+              <span class="world-cn">潮汐</span>
+              <span class="world-desc">按住上浮，松开回落。</span>
+              <span class="world-arrow" aria-hidden="true">↘</span>
+            </span>
+          </a>
+          <a class="world-card fish" href="#fishing" aria-label="查看桌面钓鱼游戏介绍">
+            <span class="world-kicker"><i></i>02 / 等一尾鱼</span>
+            <span class="world-body">
+              <span class="world-title">FISHING</span>
+              <span class="world-cn">湖心垂钓</span>
+              <span class="world-desc">一竿，一湖，一整个下午。</span>
+              <span class="world-arrow" aria-hidden="true">↘</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-scroll"><i></i>向下，选一片水域</div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+          <path d="M0 88C180 40 360 40 540 82C720 124 900 130 1080 92C1200 68 1320 58 1440 70V160H0Z" fill="#061722"/>
+          <path d="M0 116C220 76 420 80 620 112C820 144 1040 136 1220 108C1300 94 1370 90 1440 96V160H0Z" fill="#061722" opacity=".72"/>
+          <path d="M0 88C180 40 360 40 540 82C720 124 900 130 1080 92C1200 68 1320 58 1440 70" fill="none" stroke="#9be8ff" stroke-opacity=".15" stroke-width="2"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="tide-section" id="tide" aria-labelledby="tide-title">
+      <div class="section-inner tide-grid">
+        <div class="tide-copy" data-reveal>
+          <p class="eyebrow">01 / TIDE · 潮汐</p>
+          <h2 class="tide-title" id="tide-title">潮汐，<br>随着你的呼吸起落。</h2>
+          <p class="tide-lead"><b>按住屏幕</b>，潮水上涨，小船被托起；<b>松开手</b>，潮水回落。高处的星屑要涨潮去接，低处的要退潮去接，而暗礁、浮冰、海鸥和漩涡都在水面下等你。在计时结束前活着靠岸，把这一局的星屑写进纪录。</p>
+          <div class="tide-metrics" aria-label="潮汐游戏特色">
+            <div class="metric"><b>30</b><span>个关卡</span></div>
+            <div class="metric"><b>4</b><span>种模式</span></div>
+            <div class="metric"><b>12</b><span>封瓶中信</span></div>
+            <div class="metric"><b>3</b><span>个魔王关</span></div>
+          </div>
+          <div class="tide-tags">
+            <span class="tag">按住 / 松开</span>
+            <span class="tag">星屑连击</span>
+            <span class="tag">每日挑战</span>
+            <span class="tag">无尽潮汐</span>
+            <span class="tag">隐藏彩蛋</span>
+          </div>
+          <div class="tide-actions">
+            <a class="btn btn-primary" href="https://tide.thtide.dpdns.org/" target="_blank" rel="noopener">全屏打开潮汐</a>
+            <a class="text-link" href="#fishing">再看 FISHING <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="fineprint">内嵌试玩 · 无充值入口 · 完整站点 tide.thtide.dpdns.org</p>
+        </div>
+
+        <div class="phone-stage" data-reveal>
+          <div class="phone-top">
+            <span class="live-dot">PREVIEW · TIDE</span>
+            <a class="phone-link" href="https://tide.thtide.dpdns.org/" target="_blank" rel="noopener">全屏 ↗</a>
+          </div>
+          <div class="phone">
+            <div class="phone-screen">
+              <iframe src="./tide-preview/index.html?nointro=1" title="潮汐 · TIDE 试玩副本（无充值）" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="tide-quote">“你控制不了船，只能控制呼吸。”</p>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+        <path d="M0 76C210 30 430 26 650 74C870 122 1100 114 1440 48V130H0Z" fill="#f6f0e2"/>
+        <path d="M0 76C210 30 430 26 650 74C870 122 1100 114 1440 48" fill="none" stroke="#9be8ff" stroke-opacity=".16" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <section class="fishing-section" id="fishing" aria-labelledby="fishing-title">
+      <div class="section-inner">
+        <div class="fish-intro">
+          <div class="fish-copy" data-reveal>
+            <p class="eyebrow warm">02 / DESKTOP FISHING · 桌面垂钓</p>
+            <h2 class="fish-heading" id="fishing-title">湖心垂钓<span class="fish-en">FISHING</span></h2>
+            <p class="fish-sub">把一整个湖，装进你的桌面。</p>
+            <p class="fish-lead">一款为桌面大屏准备的 2D 像素风休闲钓鱼游戏。抛竿、提竿，再亲手停下三色搏鱼转盘——每一次收线都有一点悬念。从晨光里的湖心到星夜秘境，再到幽蓝星渊，十九种鱼在等你；用金币升级装备、收集像素皮肤、读完八章《湖心旧事》，把今天的渔获写进图鉴。</p>
+            <div class="fish-actions">
+              <a class="btn btn-fish" href="https://fishing.thtide.dpdns.org/" target="_blank" rel="noopener">打开桌面垂钓 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-outline" href="#fish-gameplay">看看怎么玩</a>
+            </div>
+            <p class="fineprint">桌面浏览器直接游玩 · 键鼠操作 · 完整站点 fishing.thtide.dpdns.org</p>
+          </div>
+
+          <div class="fish-shot" data-reveal>
+            <div class="window">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window-title">湖心垂钓 · Desktop</span>
+                <span class="window-meta">WEB / 1440 × 900</span>
+              </div>
+              <img src="./assets/fishing-main.png" width="1440" height="900" alt="湖心垂钓游戏主界面：像素风渔夫在湖面小船上举着鱼竿，湖里有鱼群，右侧是鱼情雷达和装备栏" loading="eager">
+            </div>
+            <div class="fish-shot-note"><span>桌面大屏布局</span><span>打开即玩</span><span>本地自动存档</span></div>
+          </div>
+        </div>
+
+        <div class="stat-row" data-reveal aria-label="湖心垂钓内容规模">
+          <div class="stat"><b>19</b><span>种鱼</span></div>
+          <div class="stat"><b>3</b><span>片垂钓场景</span></div>
+          <div class="stat"><b>10</b><span>级装备</span></div>
+          <div class="stat"><b>13</b><span>项成就</span></div>
+        </div>
+
+        <div class="section-head section-head-row" data-reveal>
+          <div>
+            <p class="eyebrow warm">INSIDE THE LAKE</p>
+            <h3>每一次收线，<br>都有一点悬念。</h3>
+          </div>
+          <p class="section-note">不是点一下“收杆”就结束的钓鱼游戏。选时机、看鱼情、赌一个绿区，再为下一竿升级你的装备。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-wheel"></use></svg></div>
+            <h4>三色搏鱼转盘</h4>
+            <p>绿区必中，黄区看体重，红区鱼会挣脱。转盘不会自动停下，停在哪一格由你决定。</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-rod"></use></svg></div>
+            <h4>2.8 秒提竿窗口</h4>
+            <p>浮漂下沉时迅速提竿；慢一步，鱼就只留下一圈涟漪。</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-radar"></use></svg></div>
+            <h4>鱼情雷达</h4>
+            <p>湖中 10–20 尾鱼实时分布，绿 / 黄 / 红概率、咬钩率与断线率一眼看清。</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-scene"></use></svg></div>
+            <h4>三片垂钓场景</h4>
+            <p>晴日湖心、星夜秘境、星渊神域，不同的鱼群、稀有度与湖面氛围。</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-gear"></use></svg></div>
+            <h4>十级装备</h4>
+            <p>鱼竿、鱼线 / 鱼钩、鱼饵各有十级，用金币升级，下一竿立刻生效。</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-fish"></use></svg></div>
+            <h4>十九种鱼 · 图鉴</h4>
+            <p>从鲫鱼到湖皇鲟，五种稀有度。每条鱼都有自己的体重、价格和出没地点。</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-gift"></use></svg></div>
+            <h4>像素皮肤与幸运抽奖</h4>
+            <p>像素风渔夫、九套人物皮肤、两个隐藏彩蛋与八件秘宝抽奖。</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-story"></use></svg></div>
+            <h4>八章剧情 · 湖心旧事</h4>
+            <p>跟随老渔夫阿澜修复古竿，获得限定鱼竿「星汐古竿」；八章故事，读到湖心的下一封信。</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg><use href="#i-trophy"></use></svg></div>
+            <h4>成就与垂钓手记</h4>
+            <p>十三项成就、每日签到、自动存档。今天的最大渔获，会被手记记住。</p>
+          </article>
+        </div>
+
+        <div class="section-head" id="fish-gameplay" data-reveal>
+          <p class="eyebrow warm">HOW TO PLAY</p>
+          <h3>从抛竿到入库，<br>只要四步。</h3>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step-no">01</span>
+            <h4>抛竿</h4>
+            <p>点击「抛竿」或按空格，消耗一个鱼饵，把鱼钩甩向湖心。</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-no">02</span>
+            <h4>提竿</h4>
+            <p>浮漂下沉时，在 2.8 秒内提竿，别让鱼溜走。</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-no">03</span>
+            <h4>停转盘</h4>
+            <p>点击转动，再点击停止，让指针落进绿区或黄区。</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-no">04</span>
+            <h4>入库升级</h4>
+            <p>把鱼卖成金币，升级鱼竿、线组和鱼饵，再挑战更大的鱼。</p>
+          </li>
+        </ol>
+
+        <div class="section-head section-head-row" data-reveal>
+          <div>
+            <p class="eyebrow warm">A LAKE IN THREE FRAMES</p>
+            <h3>先看看这片湖。</h3>
+          </div>
+          <p class="section-note">点击图片可以放大看细节。三张图分别来自剧情模式、场景选择和鱼类图鉴。</p>
+        </div>
+        <div class="gallery">
+          <button class="shot" type="button" data-shot="./assets/fishing-story.png" data-caption="剧情模式 · 八章《湖心旧事》与限定鱼竿">
+            <span class="shot-img"><img src="./assets/fishing-story.png" alt="湖心垂钓的剧情模式「湖心旧事」界面，显示章节列表、像素老渔夫与对话" loading="lazy"></span>
+            <span class="shot-meta"><b>八章剧情</b><span>《湖心旧事》与限定鱼竿。</span></span>
+          </button>
+          <button class="shot" type="button" data-shot="./assets/fishing-scene.png" data-caption="三片场景 · 湖心垂钓 / 星月秘境 / 星渊神域">
+            <span class="shot-img"><img src="./assets/fishing-scene.png" alt="湖心垂钓的场景选择界面，展示湖心垂钓、星月秘境和星渊神域三片场景" loading="lazy"></span>
+            <span class="shot-meta"><b>三片场景</b><span>换一片水域，换一种鱼汛。</span></span>
+          </button>
+          <button class="shot" type="button" data-shot="./assets/fishing-almanac.png" data-caption="鱼类图鉴 · 十九种鱼的出没地点与概率">
+            <span class="shot-img"><img src="./assets/fishing-almanac.png" alt="湖心垂钓的鱼类图鉴界面，列出鲫鱼、鲤鱼、草鱼等十九种鱼的钓获记录与出现概率" loading="lazy"></span>
+            <span class="shot-meta"><b>鱼类图鉴</b><span>十九种鱼，全都记在册。</span></span>
+          </button>
+        </div>
+
+        <div class="fish-cta" data-reveal>
+          <div class="fish-cta-copy">
+            <p class="eyebrow">READY TO CAST?</p>
+            <h3>湖心已经起风了。</h3>
+            <p>打开桌面垂钓，抛下今天的第一竿。</p>
+            <p class="game-note">桌面浏览器体验 · 无需安装 · 自动存档</p>
+          </div>
+          <a class="btn btn-fish" href="https://fishing.thtide.dpdns.org/" target="_blank" rel="noopener">打开桌面垂钓 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">TIDE <i>×</i> FISHING</span>
+        <p class="footer-tag">一页，两片水域。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://tide.thtide.dpdns.org/" target="_blank" rel="noopener">潮汐 · tide.thtide.dpdns.org</a>
+        <a href="https://fishing.thtide.dpdns.org/" target="_blank" rel="noopener">湖心垂钓 · fishing.thtide.dpdns.org</a>
+        <a href="#top">回到海面 ↑</a>
+      </div>
+      <div class="footer-meta">
+        <span>呼吸、抛竿，然后把时间浪费在水面上。</span>
+        <span>© <span id="year">2026</span> TIDE × FISHING</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看游戏截图" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭截图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" alt="" width="1440" height="900">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
